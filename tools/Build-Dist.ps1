@@ -14,7 +14,8 @@
        Text files are staged as UTF-8 with BOM so Inno Setup shows umlauts.
     4. Compares the versions in src\info.txt with the staged executables;
        -UpdateInfo rewrites src\info.txt with the detected versions.
-    5. Compiles the setup with ISCC into releases\ and zips the setup exe.
+    5. Compiles the setup with ISCC into releases\OT_ZCM_DeploymentTools.exe and
+       zips it as releases\OT_ZCM_DeploymentTools_v<version>.zip.
 
 .PARAMETER ConfigPath
     Path to the build configuration. Default: tools\Build-Dist.cfg.psd1.
@@ -30,8 +31,10 @@
 
 .NOTES
     Copyright by Oliver vorm Walde, Opentext 2026
-    Version:   1.01
+    Version:   1.02
     Changelog:
+        1.02 - 2026-11-28 - Setup exe is named OT_ZCM_DeploymentTools.exe (no version);
+                            the release ZIP keeps the version (OT_ZCM_DeploymentTools_v<ver>.zip).
         1.01 - 2026-11-28 - Identical Source/Fallback content (SHA256) keeps the git dist file
                             instead of warning about a newer timestamp.
         1.00 - 2026-11-28 - Initial version: staging from git dist\ folders,
@@ -192,9 +195,9 @@ try {
     & $iscc @isccArgs 2>&1 | ForEach-Object { Write-Log "$_" -Component 'ISCC' }
     if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
 
-    $setup = Join-Path $OutDir ("OT_ZCM_DeploymentTools_v{0}.exe" -f $cfg.InstallerVersion)
+    $setup = Join-Path $OutDir 'OT_ZCM_DeploymentTools.exe'
     if (-not (Test-Path $setup)) { throw "Setup not found after compile: $setup" }
-    $zip = [IO.Path]::ChangeExtension($setup, '.zip')
+    $zip = Join-Path $OutDir ("OT_ZCM_DeploymentTools_v{0}.zip" -f $cfg.InstallerVersion)
     if (Test-Path $zip) { Remove-Item $zip -Force }
     Compress-Archive -Path $setup -DestinationPath $zip
     $hash = (Get-FileHash $setup -Algorithm SHA256).Hash

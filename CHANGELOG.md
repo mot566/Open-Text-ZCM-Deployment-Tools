@@ -10,6 +10,8 @@
   Win11LanguageExtractor `.exe.config`, WinPE sample scripts (`add-script.cmd`, `winpe-script*.ps1`).
 - Fixed: desktop links for ZEN Tree Builder and Deployment Wizard were selectable but never created.
 - Training PDFs are not shipped.
+- Setup file is named `OT_ZCM_DeploymentTools.exe` (no version); the ZIP keeps the version
+  (`OT_ZCM_DeploymentTools_v1.4.8.zip`).
 - Wizard texts are staged as UTF-8 with BOM (umlauts in the disclaimer display correctly).
 
 ## 1.4.7 – 2026-11-26

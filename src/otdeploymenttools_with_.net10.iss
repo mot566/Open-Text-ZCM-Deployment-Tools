@@ -5,7 +5,9 @@
 ;   1.4.8 - 2026-11-28 - Sources now staged from the git dist\ folders by Build-Dist.ps1;
 ;                        version passed via /DMyAppVersion; WinPE Builder 1.52 from git dist;
 ;                        added flyer, readmes (no training PDFs), Win11LanguageExtractor config/readme, WinPE sample scripts;
-;                        added missing desktop links for ZEN Tree Builder and Deployment Wizard.
+;                        added missing desktop links for ZEN Tree Builder and Deployment Wizard;
+;                        setup exe without version in the file name (OT_ZCM_DeploymentTools.exe),
+;                        the release ZIP keeps the version.
 ;   1.4.7 - 2026-11-26 - .NET 10 Desktop Runtime check and download.
 
 #define MyAppName "OpenText ZCM Deployment Tools"
@@ -25,7 +27,7 @@ DefaultDirName={commonpf}\OpenText\Deployment
 DefaultGroupName=OT ZCM Deployment Tools
 DisableProgramGroupPage=no
 OutputDir=Output
-OutputBaseFilename=OT_ZCM_DeploymentTools_v{#MyAppVersion}
+OutputBaseFilename=OT_ZCM_DeploymentTools
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

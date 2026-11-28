@@ -41,13 +41,14 @@ Build machine:
 The script
 1. stages all program files from the projects' `dist\` folders into `build\staging\`,
 2. checks the versions in `src\info.txt` against the executables (`-UpdateInfo` fixes them),
-3. compiles the setup into `releases\OT_ZCM_DeploymentTools_v<version>.exe` (+ ZIP and SHA256SUMS.txt).
+3. compiles the setup into `releases\OT_ZCM_DeploymentTools.exe` and packs it as
+   `releases\OT_ZCM_DeploymentTools_v<version>.zip` (+ SHA256SUMS.txt).
 
 `-NoCompile` stops after staging and the version check.
 
 ## Install
 
-Run `OT_ZCM_DeploymentTools_v<version>.exe`. Programs are installed to
+Run `OT_ZCM_DeploymentTools.exe` (inside `OT_ZCM_DeploymentTools_v<version>.zip`). Programs are installed to
 `C:\Program Files\OpenText\Deployment`; data locations for WinPE Builder, Win11 ISO Builder,
 DT Config Editor and the ZCM examples can be chosen in the wizard.
 

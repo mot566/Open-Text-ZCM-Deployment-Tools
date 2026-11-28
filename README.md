@@ -4,7 +4,7 @@ Installer for the **OpenText ZENworks Deployment Tools Suite** – a community t
 Windows deployment environments for OpenText ZENworks Configuration Management (ZCM) and NCS
 as a modern replacement for the retired Microsoft Deployment Toolkit (MDT).
 
-> Community project – not officially supported by OpenText. Pre-release software.
+> Community project – not officially supported by OpenText.
 
 ## Included components
 

@@ -1,0 +1,74 @@
+﻿{
+  "ZoneInfo": {
+    "CustomerName": "MyTrainLab",
+    "KeyPrefix": "MTL"
+  },
+  "Location": {
+    "Items": [
+      {
+        "Name": "Employee-Assigned",
+        "LocationUID": "APEA",
+        "Country": "AP",
+        "LangAlias": "1031",
+        "Lang": "de-DE"
+      },
+      {
+        "Name": "General-Purpose",
+        "LocationUID": "APGP",
+        "Country": "AP",
+        "LangAlias": "3081",
+        "Lang": "en-AU"
+      },
+      {
+        "Name": "Kiosk",
+        "LocationUID": "APK",
+        "Country": "AP",
+        "LangAlias": "3081",
+        "Lang": "en-AU"
+      },
+      {
+        "Name": "Employee-Assigned",
+        "LocationUID": "EUEA",
+        "Country": "EU",
+        "LangAlias": "1031",
+        "Lang": "de-DE"
+      },
+      {
+        "Name": "General-Purpose",
+        "LocationUID": "EUGP",
+        "Country": "EU",
+        "LangAlias": "1031",
+        "Lang": "de-DE"
+      },
+      {
+        "Name": "Kiosk",
+        "LocationUID": "EUKiosk",
+        "Country": "EU",
+        "LangAlias": "1031",
+        "Lang": "de-DE"
+      },
+      {
+        "Name": "Employee-Assigned",
+        "LocationUID": "NAEA",
+        "Country": "NA",
+        "LangAlias": "1033",
+        "Lang": "en-US"
+      },
+      {
+        "Name": "General-Purpose",
+        "LocationUID": "NAGP",
+        "Country": "NA",
+        "LangAlias": "1033",
+        "Lang": "en-US"
+      },
+      {
+        "Name": "Kiosk",
+        "LocationUID": "NAKiosk",
+        "Country": "NA",
+        "LangAlias": "1033",
+        "Lang": "en-US"
+      }
+    ],
+    "Default": "Employee-Assigned"
+  }
+}

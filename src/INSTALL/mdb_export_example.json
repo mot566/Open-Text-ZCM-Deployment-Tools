@@ -1,0 +1,99 @@
+﻿{
+  "ZoneInfo": {
+    "CustomerName": "MyDemo Corp",
+    "KeyPrefix": "MF"
+  },
+  "Location": {
+    "Items": [
+      {
+        "Name": "Headquarter, US",
+        "LocationUID": "AMS_USPRV01",
+        "Country": "US",
+        "Region": "AMS",
+        "LangAlias": "1033",
+        "Lang": "en-US"
+      },
+      {
+        "Name": "Atlanta, US",
+        "LocationUID": "AMS_USATL",
+        "Country": "US",
+        "Region": "AMS",
+        "LangAlias": "1033",
+        "Lang": "en-US"
+      },
+      {
+        "Name": "London, UK",
+        "LocationUID": "EMEA_UKLON",
+        "Country": "UK",
+        "Region": "EMEA",
+        "LangAlias": "2057",
+        "Lang": "en-GB"
+      },
+      {
+        "Name": "Boeblingen, DE",
+        "LocationUID": "EMEA_DEBOE",
+        "Country": "DE",
+        "Region": "EMEA",
+        "LangAlias": "1031",
+        "Lang": "de-DE"
+      },
+      {
+        "Name": "Rotterdam, NL",
+        "LocationUID": "EMEA_NLRDM",
+        "Country": "NL",
+        "Region": "EMEA",
+        "LangAlias": "1043",
+        "Lang": "nl-NL"
+      },
+      {
+        "Name": "Paris, FR",
+        "LocationUID": "EMEA_FRPAR04",
+        "Country": "FR",
+        "Region": "EMEA",
+        "LangAlias": "1036",
+        "Lang": "fr-FR"
+      },
+      {
+        "Name": "Madrid, ES",
+        "LocationUID": "EMEA_ESMAD04",
+        "Country": "ES",
+        "Region": "EMEA",
+        "LangAlias": "3082",
+        "Lang": "es-ES"
+      },
+      {
+        "Name": "Mailand, IT",
+        "LocationUID": "EMEA_ITMIL04",
+        "Country": "IT",
+        "Region": "EMEA",
+        "LangAlias": "1040",
+        "Lang": "it-IT"
+      },
+      {
+        "Name": "Sydney, AU",
+        "LocationUID": "APJ_AUSYD02",
+        "Country": "AU",
+        "Region": "APJ",
+        "LangAlias": "3081",
+        "Lang": "en-AU"
+      },
+      {
+        "Name": "Tokio, JP",
+        "LocationUID": "APJ_TOK06",
+        "Country": "JP",
+        "Region": "APJ",
+        "LangAlias": "1041",
+        "Lang": "ja-JP"
+      },
+      {
+        "Name": "Honkong, ZH",
+        "LocationUID": "APJ_HKHKG01",
+        "Country": "HK",
+        "Region": "APJ",
+        "LangAlias": "2052",
+        "Lang": "zh-CN"
+      }
+    ],
+    "Default": "Headquarter, US"
+  }
+}

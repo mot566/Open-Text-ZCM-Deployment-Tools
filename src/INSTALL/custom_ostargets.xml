@@ -1,0 +1,195 @@
+<ostargets>
+
+  <ostarget>
+    <name>windows11-26H2-home-x64</name>
+    <product_name>Windows 11 Home x64 Version 26H2</product_name>
+    <platform>Windows</platform>
+    <version>11.0.2609</version>
+    <arch>x86_64</arch>
+    <vendor>Microsoft</vendor>
+    <support_pack>0</support_pack>
+    <build_number>26300</build_number>
+    <pkgmgr>msi</pkgmgr>
+    <primary_role>Workstation</primary_role>
+    <detect><![CDATA[
+      <OSVersion substring="Windows 11 26H2 64 Home (Build 26300)"/>
+    ]]></detect>
+  </ostarget>
+
+  <ostarget>
+    <name>windows11-26H2-home-n-x64</name>
+    <product_name>Windows 11 Home N x64 Version 26H2</product_name>
+    <platform>Windows</platform>
+    <version>11.0.2609</version>
+    <arch>x86_64</arch>
+    <vendor>Microsoft</vendor>
+    <support_pack>0</support_pack>
+    <build_number>26300</build_number>
+    <pkgmgr>msi</pkgmgr>
+    <primary_role>Workstation</primary_role>
+    <detect><![CDATA[
+      <OSVersion substring="Windows 11 26H2 64 Home N (Build 26300)"/>
+    ]]></detect>
+  </ostarget>
+
+  <ostarget>
+    <name>windows11-26H2-pro-x64</name>
+    <product_name>Windows 11 Professional x64 Version 26H2</product_name>
+    <platform>Windows</platform>
+    <version>11.0.2609</version>
+    <arch>x86_64</arch>
+    <vendor>Microsoft</vendor>
+    <support_pack>0</support_pack>
+    <build_number>26300</build_number>
+    <pkgmgr>msi</pkgmgr>
+    <primary_role>Workstation</primary_role>
+    <detect><![CDATA[
+      <OSVersion substring="Windows 11 26H2 64 Professional (Build 26300)"/>
+    ]]></detect>
+  </ostarget>
+
+  <ostarget>
+    <name>windows11-26H2-pro-n-x64</name>
+    <product_name>Windows 11 Professional N x64 Version 26H2</product_name>
+    <platform>Windows</platform>
+    <version>11.0.2609</version>
+    <arch>x86_64</arch>
+    <vendor>Microsoft</vendor>
+    <support_pack>0</support_pack>
+    <build_number>26300</build_number>
+    <pkgmgr>msi</pkgmgr>
+    <primary_role>Workstation</primary_role>
+    <detect><![CDATA[
+      <OSVersion substring="Windows 11 26H2 64 Professional N (Build 26300)"/>
+    ]]></detect>
+  </ostarget>
+
+  <ostarget>
+    <name>windows11-26H2-pro-education-x64</name>
+    <product_name>Windows 11 Pro Education x64 Version 26H2</product_name>
+    <platform>Windows</platform>
+    <version>11.0.2609</version>
+    <arch>x86_64</arch>
+    <vendor>Microsoft</vendor>
+    <support_pack>0</support_pack>
+    <build_number>26300</build_number>
+    <pkgmgr>msi</pkgmgr>
+    <primary_role>Workstation</primary_role>
+    <detect><![CDATA[
+      <OSVersion substring="Windows 11 26H2 64 Pro Education (Build 26300)"/>
+    ]]></detect>
+  </ostarget>
+
+  <ostarget>
+    <name>windows11-26H2-pro-workstations-x64</name>
+    <product_name>Windows 11 Pro for Workstations x64 Version 26H2</product_name>
+    <platform>Windows</platform>
+    <version>11.0.2609</version>
+    <arch>x86_64</arch>
+    <vendor>Microsoft</vendor>
+    <support_pack>0</support_pack>
+    <build_number>26300</build_number>
+    <pkgmgr>msi</pkgmgr>
+    <primary_role>Workstation</primary_role>
+    <detect><![CDATA[
+      <OSVersion substring="Windows 11 26H2 64 Pro for Workstations (Build 26300)"/>
+    ]]></detect>
+  </ostarget>
+
+  <ostarget>
+    <name>windows11-26H2-ent-x64</name>
+    <product_name>Windows 11 Enterprise x64 Version 26H2</product_name>
+    <platform>Windows</platform>
+    <version>11.0.2609</version>
+    <arch>x86_64</arch>
+    <vendor>Microsoft</vendor>
+    <support_pack>0</support_pack>
+    <build_number>26300</build_number>
+    <pkgmgr>msi</pkgmgr>
+    <primary_role>Workstation</primary_role>
+    <detect><![CDATA[
+      <OSVersion substring="Windows 11 26H2 64 Enterprise (Build 26300)"/>
+    ]]></detect>
+  </ostarget>
+
+  <ostarget>
+    <name>windows11-26H2-ent-n-x64</name>
+    <product_name>Windows 11 Enterprise N x64 Version 26H2</product_name>
+    <platform>Windows</platform>
+    <version>11.0.2609</version>
+    <arch>x86_64</arch>
+    <vendor>Microsoft</vendor>
+    <support_pack>0</support_pack>
+    <build_number>26300</build_number>
+    <pkgmgr>msi</pkgmgr>
+    <primary_role>Workstation</primary_role>
+    <detect><![CDATA[
+      <OSVersion substring="Windows 11 26H2 64 Enterprise N (Build 26300)"/>
+    ]]></detect>
+  </ostarget>
+
+  <ostarget>
+    <name>windows11-26H2-edu-x64</name>
+    <product_name>Windows 11 Education x64 Version 26H2</product_name>
+    <platform>Windows</platform>
+    <version>11.0.2609</version>
+    <arch>x86_64</arch>
+    <vendor>Microsoft</vendor>
+    <support_pack>0</support_pack>
+    <build_number>26300</build_number>
+    <pkgmgr>msi</pkgmgr>
+    <primary_role>Workstation</primary_role>
+    <detect><![CDATA[
+      <OSVersion substring="Windows 11 26H2 64 Education (Build 26300)"/>
+    ]]></detect>
+  </ostarget>
+
+  <ostarget>
+    <name>windows11-26H2-edu-n-x64</name>
+    <product_name>Windows 11 Education N x64 Version 26H2</product_name>
+    <platform>Windows</platform>
+    <version>11.0.2609</version>
+    <arch>x86_64</arch>
+    <vendor>Microsoft</vendor>
+    <support_pack>0</support_pack>
+    <build_number>26300</build_number>
+    <pkgmgr>msi</pkgmgr>
+    <primary_role>Workstation</primary_role>
+    <detect><![CDATA[
+      <OSVersion substring="Windows 11 26H2 64 Education N (Build 26300)"/>
+    ]]></detect>
+  </ostarget>
+
+  <ostarget>
+    <name>windows11-26H2-ltsc-x64</name>
+    <product_name>Windows 11 Enterprise LTSC x64 Version 26H2</product_name>
+    <platform>Windows</platform>
+    <version>11.0.2609</version>
+    <arch>x86_64</arch>
+    <vendor>Microsoft</vendor>
+    <support_pack>0</support_pack>
+    <build_number>26300</build_number>
+    <pkgmgr>msi</pkgmgr>
+    <primary_role>Workstation</primary_role>
+    <detect><![CDATA[
+      <OSVersion substring="Windows 11 26H2 64 Enterprise LTSC (Build 26300)"/>
+    ]]></detect>
+  </ostarget>
+
+  <ostarget>
+    <name>windows11-26H2-ltsc-n-x64</name>
+    <product_name>Windows 11 Enterprise LTSC N x64 Version 26H2</product_name>
+    <platform>Windows</platform>
+    <version>11.0.2609</version>
+    <arch>x86_64</arch>
+    <vendor>Microsoft</vendor>
+    <support_pack>0</support_pack>
+    <build_number>26300</build_number>
+    <pkgmgr>msi</pkgmgr>
+    <primary_role>Workstation</primary_role>
+    <detect><![CDATA[
+      <OSVersion substring="Windows 11 26H2 64 Enterprise LTSC N (Build 26300)"/>
+    ]]></detect>
+  </ostarget>
+
+</ostargets>

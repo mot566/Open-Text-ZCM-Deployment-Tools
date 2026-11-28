@@ -1,0 +1,127 @@
+﻿Welcome to the OpenText ZENworks Deployment Tools Suite
+
+A Modern Deployment Preparation Platform for OpenText ZENworks
+
+Thank you for installing the OpenText ZENworks Deployment Tools Suite.
+
+As Microsoft has retired the Microsoft Deployment Toolkit (MDT), organizations using OpenText ZENworks need a modern and efficient way to prepare Windows deployment environments. The Deployment Tools Suite provides a complete deployment preparation framework specifically designed for OpenText ZENworks and NCS deployment environments.
+
+SYSTEM REQUIREMENT
+
+The OpenText ZENworks Deployment Tools Suite requires the Microsoft .NET 10 Desktop Runtime. During startup of the installation, the setup automatically checks whether the required .NET 10 Desktop Runtime is available on the system. If it is not detected, the required runtime is automatically downloaded and installed before the Deployment Tools Suite installation continues.
+
+With a single installation, you gain access to five integrated tools and additional utilities that cover the entire deployment preparation lifecycle.
+
+INCLUDED COMPONENTS
+
+1. WinPE Image Builder 1.52
+- Build and maintain standardized WinPE boot environments
+- Inject storage, network, and platform-specific drivers
+- Support unattended deployment scenarios
+- Maintain consistent boot environments across multiple sites
+- Simplify updates to ZENworks Imaging servers
+- Modern alternative to traditional MDT WinPE maintenance
+
+2. Win11 ISO Builder 1.84
+- Automatic detection of Windows installation sources
+- Windows ADK integration for ISO generation
+- Support for modern and classic GPT partition layouts
+- Verified, Not Assumed: Re-checks language packs, bloatware removal, and hardening
+- Anti-Reinstall, Privacy & Default-User Hardening
+- Automated updates, agent installation, cleanup, and Sysprep preparation
+- Zero-touch deployment readiness
+- Online Windows Update Loop: Drives Windows Update via the WUA COM API until the system is fully current
+- Live GUI: Shows step-by-step progress with a real-time log pane
+- ISO cleanup
+- Offline driver integration for install.wim
+- Added Windows 26H2 Support
+- Project are now available saving different configurations
+
+3. WinPE Script Builder 2.15.0
+- Graphical generator for customized WinPE deployment scripts with new design
+- Supports both Classic and Standard (GPT) partition schemes, with Simple or Structured image path layouts
+- Toggle GUI selection fields (Windows Version, Edition, Language, Location, Software) on or off per deployment
+- Admin Mode with password or through AD/eDir LDAP authentication
+- Offline Image Scripts
+- Supports all ZCM languages
+- Imports data from ZEN Tree Builder & Driver Catalog Manager
+
+4. DT Config Editor 0.9.38
+- Centralized management of deployment configuration files
+- Guided setup wizard for customer-specific deployment settings
+- Direct export of ZENworks Add-On Images
+- Support for 16 interface languages
+- Support for 38 language sets
+- Alignment with established ZENworks deployment workflows
+- Includes WS Config Editor for editing workstation configuration files
+
+5. Driver Catalog Manager 0.9.50
+- Supported sources include Dell, Lenovo, HP (not tested), Fujitsu (not tested, requires an additional Fujitsu tool), Microsoft Update Catalog, VMware, Proxmox, and custom vendor catalogs
+- Vendor Checksum check *New*
+- WLAN Integration
+- Automatic extraction of CAB and EXE packages
+- Driver classification and routing
+- Template-based deployment configuration generation
+- Automated ZMG image creation
+- Download tracking with checksum verification
+
+ADD-ONS
+
+1. Win11 Language Extractor 0.9.7
+- Extracts languages from Windows MUI ISO images to support multi-language Golden Images
+
+2. WS Config Editor 1.3.1
+- Allows modification of Workstation .json files
+- Imports environments from ZEN Tree Builder
+
+3. ZEN Tree Builder 2.66
+- Design your ZENworks Device Container Layout offline and map registration keys
+- Creates scripts for ZENworks import
+- Adds configuration to WinPE Script Builder and WS Config Editor
+- Imports and exports configurations with local ZMAN into a ZENworks Zone
+
+4. zmanLauncher 1.13
+- Required for ZEN Tree Builder
+- Automates ZMAN setup by handling downloads, extraction, initialization, and authentication
+- Provides a simple GUI to configure server, port, proxy, language, and API credentials with connection testing
+- Delivers a ready-to-use PowerShell console with certificate validation, token management, and secure credential storage
+
+5. Wizard 1.11
+- Run applications in correct order simple / detailed
+- Helps configuring smb share and Deployment Monitor
+
+DEPLOYMENT WORKFLOW
+
+1. WinPE Image Builder
+2. Golden Image ISO Builder
+3. ZEN Tree Builder (optional)
+4. DT Config Editor
+5. Driver Catalog Manager
+6. WinPE Script Builder
+7. ZENworks Imaging
+8. ZENworks Configuration Management
+
+One Installation. One Experience.
+
+The OpenText ZENworks Deployment Tools Suite combines the deployment tools and supporting utilities into a single integrated setup with unified installation, shared configuration standards, a consistent user experience, and centralized deployment preparation capabilities.
+
+IMPORTANT INFORMATION
+
+Community Project Notice
+
+This software is a community-driven toolset and is not officially supported by OpenText.
+
+Pre-Release Software
+
+This release is currently considered pre-release software. Features, functionality, and interfaces may change without notice.
+
+Development Notice
+
+The tools included in the OpenText ZENworks Deployment Tools Suite were developed with the assistance of Claude.ai.
+
+Feedback, testing results, and community contributions are greatly appreciated.
+
+Feedback: okoelsch@opentext.com or ovormwalde@opentext.com
+
+Thank you for using the OpenText ZENworks Deployment Tools Suite.
+We hope it helps simplify and modernize your Windows deployment process.

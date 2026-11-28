@@ -1,0 +1,47 @@
+﻿{
+  "Location": {
+    "Items": [
+      {
+        "Name": "D\u00FCsseldorf",
+        "LocationUID": "NRWD",
+        "Country": "NRW",
+        "Region": "NRW",
+        "LangAlias": "1033",
+        "Lang": "en-US"
+      },
+      {
+        "Name": "Bochum",
+        "LocationUID": "NRWBO",
+        "Country": "NRW",
+        "Region": "NRW",
+        "LangAlias": "1033",
+        "Lang": "en-US"
+      },
+      {
+        "Name": "Rosenheim",
+        "LocationUID": "NRWRO",
+        "Country": "NRW",
+        "Region": "NRW",
+        "LangAlias": "1033",
+        "Lang": "en-US"
+      },
+      {
+        "Name": "M\u00FCnchen",
+        "LocationUID": "BAYM",
+        "Country": "BAY",
+        "Region": "BAY",
+        "LangAlias": "1033",
+        "Lang": "en-US"
+      },
+      {
+        "Name": "Chemnitz",
+        "LocationUID": "SACCH",
+        "Country": "SAC",
+        "Region": "SAC",
+        "LangAlias": "1033",
+        "Lang": "en-US"
+      }
+    ],
+    "Default": "D\u00FCsseldorf"
+  }
+}

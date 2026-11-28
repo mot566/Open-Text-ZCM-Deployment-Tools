@@ -1,0 +1,8 @@
+DISCLAIMER
+
+This OT Community Software is provided on an "as is" basis without warranties of any kind, whether express or implied, and without maintenance or support obligations.
+Use of this software is at your sole risk.
+OpenText disclaims all liability for any direct, indirect, incidental, consequential, or other damages arising from or related to the use of this software.
+This software may include or depend upon third-party software, libraries, components, or services. Such third-party dependencies are subject to their respective licenses and terms, and OpenText makes no warranties and assumes no liability with respect to them.
+
+© OpenText 2026, Oliver Kölsch & Oliver vorm Walde

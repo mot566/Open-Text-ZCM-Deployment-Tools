@@ -1,0 +1,14 @@
+# Build artefacts
+build/
+releases/
+dist/
+Output/
+
+# Local working folders
+backup/
+snapshots/
+logs/
+debug/
+
+# Claude local settings
+.claude/settings.local.json

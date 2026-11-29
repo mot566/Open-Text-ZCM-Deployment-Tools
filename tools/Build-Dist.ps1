@@ -15,7 +15,8 @@
     4. Compares the versions in src\info.txt with the staged executables;
        -UpdateInfo rewrites src\info.txt with the detected versions.
     5. Compiles the setup with ISCC into releases\OT_ZCM_DeploymentTools.exe and
-       zips it as releases\OT_ZCM_DeploymentTools_v<version>.zip.
+       zips it with CHANGELOG.md and README.md (as readme.txt) into
+       releases\OT_ZCM_DeploymentTools_v<version>.zip.
 
 .PARAMETER ConfigPath
     Path to the build configuration. Default: tools\Build-Dist.cfg.psd1.
@@ -31,8 +32,9 @@
 
 .NOTES
     Copyright by Oliver vorm Walde, Opentext 2026
-    Version:   1.02
+    Version:   1.03
     Changelog:
+        1.03 - 2026-11-29 - Release ZIP also contains CHANGELOG.md and README.md (as readme.txt).
         1.02 - 2026-11-28 - Setup exe is named OT_ZCM_DeploymentTools.exe (no version);
                             the release ZIP keeps the version (OT_ZCM_DeploymentTools_v<ver>.zip).
         1.01 - 2026-11-28 - Identical Source/Fallback content (SHA256) keeps the git dist file
@@ -199,7 +201,15 @@ try {
     if (-not (Test-Path $setup)) { throw "Setup not found after compile: $setup" }
     $zip = Join-Path $OutDir ("OT_ZCM_DeploymentTools_v{0}.zip" -f $cfg.InstallerVersion)
     if (Test-Path $zip) { Remove-Item $zip -Force }
-    Compress-Archive -Path $setup -DestinationPath $zip
+    # ZIP content: setup exe + CHANGELOG.md + README.md as readme.txt
+    $zipStage = Join-Path $ProjectRoot 'build\zip'
+    if (Test-Path $zipStage) { Remove-Item $zipStage -Recurse -Force }
+    New-Item -ItemType Directory -Path $zipStage | Out-Null
+    Copy-Item $setup $zipStage
+    Copy-Item (Join-Path $ProjectRoot 'CHANGELOG.md') $zipStage
+    $readme = [System.IO.File]::ReadAllText((Join-Path $ProjectRoot 'README.md'), [System.Text.Encoding]::UTF8)
+    [System.IO.File]::WriteAllText((Join-Path $zipStage 'readme.txt'), $readme, $utf8Bom)
+    Compress-Archive -Path (Join-Path $zipStage '*') -DestinationPath $zip
     $hash = (Get-FileHash $setup -Algorithm SHA256).Hash
     Set-Content -Path (Join-Path $OutDir 'SHA256SUMS.txt') -Value ("{0}  {1}" -f $hash, (Split-Path $setup -Leaf)) -Encoding ASCII
     Write-Log ("Setup created: {0} ({1:N1} MB), SHA256 {2}" -f $setup, ((Get-Item $setup).Length / 1MB), $hash) -Severity OK

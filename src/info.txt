@@ -111,10 +111,6 @@ Community Project Notice
 
 This software is a community-driven toolset and is not officially supported by OpenText.
 
-Pre-Release Software
-
-This release is currently considered pre-release software. Features, functionality, and interfaces may change without notice.
-
 Development Notice
 
 The tools included in the OpenText ZENworks Deployment Tools Suite were developed with the assistance of Claude.ai.

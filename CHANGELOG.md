@@ -15,4 +15,63 @@
 - Wizard texts are staged as UTF-8 with BOM (umlauts in the disclaimer display correctly).
 
 ## 1.4.7 – 2026-11-26
+- Driver Catalog Manager: switched to Lenovo SCCM driver packages, deployed with PnPUtil.
+- Driver Catalog Manager: catalog checksum checks.
 - .NET 10 Desktop Runtime check, download and silent install during setup.
+
+## 1.4.5 – 2026-11-23
+- WinPE Script Builder reads the driver configuration from Driver Catalog Manager and adds it
+  to the generated script (`Get_HWINFO.ps1`).
+
+## 1.4.3 – 2026-11-20
+- Stability fixes.
+- Deployment Monitor: offline support.
+
+## 1.3.5 – 2026-11-06
+- WinPE Script Builder: HTTPS (`https://`) support for the Deployment Monitor.
+
+## 1.3.3 – 2026-11-05
+- Win11 ISO Builder and WinPE Script Builder support the new **Deployment Monitor**
+  (located in `INSTALL\DeploymentMonitor`).
+- Note: the `INSTALL` directory must be overwritten during the update.
+
+## 1.3.0 – 2026-10-26
+- .NET 10 Desktop Runtime integrated into the installer and removed from the individual applications.
+- Fixes for Windows 11 26H2.
+- DT Config Editor: projects.
+
+## 1.2.5 – 2026-10-22
+- ZEN Tree Builder uses zmanLauncher to export device folders directly to the zone and re-import them.
+
+## 1.2.3 – 2026-10-08
+- `custom_ostargets.xml` updated for Windows 11 26H2.
+- Win11 ISO Builder: improved domain join integration (JOINDOMAIN, step 8).
+
+## 1.2.2 – 2026-10-06
+- Documentation added to all products.
+- WinPE Script Builder and ZEN Tree Builder are now self-contained.
+- WinPE Script Builder executable renamed to `WinPEScriptBuilder.exe` (no spaces).
+- Note: save your files and uninstall the previous version first, or manually remove the old
+  `.dll` files and the old `WinPE Script Builder.exe`.
+
+## 1.2.0 – 2026-10-06
+- Win11 ISO Builder: offline driver injection.
+- WinPE Script Builder: admin menu, saved projects and several convenience options.
+
+## 1.1.0 – 2026-10-02
+- Fixes for the Windows 11 26H2 ADK.
+- Golden image naming changed from `W11_xxxx_SYSPREP_xx_xx.x64.zmg` to `W11_xxxx_xx_xx_SYSPREP_x64.zmg`.
+- Added a `custom_ostargets.xml` for Windows 11 26H2.
+
+## 1.0.3 – 2026-10-01
+- Windows 11 26H2 ADK support.
+- Win11 ISO Builder: missing product key feature added.
+- Additional storage profile for the preboot bundle.
+
+## 1.0.2 – 2026-09-30
+- WinPE Image Builder: icon upload.
+- WinPE Script Builder: better structured PowerShell script output.
+
+## 1.0.1 – 2026-09-28
+- Win11 ISO Builder: stability enhancements.
+- DT Config Editor: multiple interface languages.

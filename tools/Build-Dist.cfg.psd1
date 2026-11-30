@@ -45,7 +45,6 @@
         # --- ZEN Tree Builder
         @{ Target = 'ZENTreeBuilder\ZENTreeBuilder.exe';                     Source = '{GitHub}\ZENTreeBuilder\dist\ZENTreeBuilder\ZENTreeBuilder.exe' }
         @{ Target = 'ZENTreeBuilder\ZENTreeBuilder_Functions.pdf';           Source = '{GitHub}\ZENTreeBuilder\dist\ZENTreeBuilder_Functions.pdf' }
-        @{ Target = 'ZENTreeBuilder\ZENTreeBuilder_Flyer.pdf';               Source = '{GitHub}\ZENTreeBuilder\dist\ZENTreeBuilder_Flyer.pdf' }
 
         # --- Driver Catalog Manager
         @{ Target = 'DriverCatalogManager\DCManager.exe';                    Source = '{GitHub}\DriverCatalogManager\dist\DCManager.exe' }

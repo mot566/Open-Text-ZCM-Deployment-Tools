@@ -4,7 +4,7 @@
 ; Changelog:
 ;   1.4.8 - 2026-11-28 - Sources now staged from the git dist\ folders by Build-Dist.ps1;
 ;                        version passed via /DMyAppVersion; WinPE Builder 1.52 from git dist;
-;                        added flyer, readmes (no training PDFs), Win11LanguageExtractor config/readme, WinPE sample scripts;
+;                        added readmes (no training PDFs, no flyer), Win11LanguageExtractor config/readme, WinPE sample scripts;
 ;                        added missing desktop links for ZEN Tree Builder and Deployment Wizard;
 ;                        setup exe without version in the file name (OT_ZCM_DeploymentTools.exe),
 ;                        the release ZIP keeps the version.
@@ -102,7 +102,6 @@ Source: "WinPEScriptBuilder\WinPEScriptBuilder-Functions.pdf"; DestDir: "{app}\W
 ; ZEN Tree Builder
 Source: "ZENTreeBuilder\ZENTreeBuilder.exe"; DestDir: "{app}\ZENTreeBuilder"; Components: zentreebuilder; Flags: ignoreversion
 Source: "ZENTreeBuilder\ZENTreeBuilder_Functions.pdf"; DestDir: "{app}\ZENTreeBuilder"; Components: zentreebuilder; Flags: ignoreversion
-Source: "ZENTreeBuilder\ZENTreeBuilder_Flyer.pdf"; DestDir: "{app}\ZENTreeBuilder"; Components: zentreebuilder; Flags: ignoreversion
 ; Driver Catalog Manager
 Source: "DriverCatalogManager\DCManager.exe"; DestDir: "{app}\DriverCatalogManager"; Components: dcmanager; Flags: ignoreversion
 Source: "DriverCatalogManager\Functions.pdf"; DestDir: "{app}\DriverCatalogManager"; Components: dcmanager; Flags: ignoreversion

@@ -6,7 +6,7 @@
   in `src\info.txt` and compiles the setup.
 - WinPE Image Builder 1.52 now taken from the WinPE-Builder `dist\` folder.
 - `info.txt`: DT Config Editor 0.9.36 → 0.9.38.
-- Added ZEN Tree Builder flyer, readmes for DT Config Editor / WS Config Editor / Win11 Language Extractor,
+- Added readmes for DT Config Editor / WS Config Editor / Win11 Language Extractor,
   Win11LanguageExtractor `.exe.config`, WinPE sample scripts (`add-script.cmd`, `winpe-script*.ps1`).
 - Fixed: desktop links for ZEN Tree Builder and Deployment Wizard were selectable but never created.
 - `info.txt`: "Pre-Release Software" notice removed (release is no longer a pre-release).

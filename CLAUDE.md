@@ -24,5 +24,5 @@ DT Config Editor, Driver Catalog Manager, Deployment Wizard and add-ons) into on
 - Installer version: `InstallerVersion` in the cfg (passed to ISCC as `/DMyAppVersion`); keep the default
   in the .iss and the changelog in the .iss header in sync.
 - Text files are staged as UTF-8 with BOM so Inno Setup shows umlauts.
-- Training PDFs are intentionally NOT shipped.
+- Training PDFs and the ZEN Tree Builder flyer are intentionally NOT shipped.
 - Output names: setup `OT_ZCM_DeploymentTools.exe` (no version), ZIP `OT_ZCM_DeploymentTools_v<version>.zip`.

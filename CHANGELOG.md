@@ -1,5 +1,8 @@
 ﻿# Changelog
 
+## 1.4.9 – 2026-12-01
+- DT Config Editor 0.9.39: wizard step descriptions are no longer hidden behind the header.
+
 ## 1.4.8 – 2026-11-28
 - New build script `tools\Build-Dist.ps1` with config `tools\Build-Dist.cfg.psd1`: stages the files
   from the git projects' `dist\` folders, falls back to the reference ZIP, checks/updates the versions

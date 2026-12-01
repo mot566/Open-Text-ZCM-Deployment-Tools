@@ -9,7 +9,7 @@
 # When Source and Fallback both exist, the newer file wins (FileVersion first,
 # LastWriteTime second) - this catches a stale git dist\ folder.
 @{
-    InstallerVersion = '1.4.8'
+    InstallerVersion = '1.4.9'
     GitHubRoot       = 'C:\Data\GitHub'
     ReferenceZip     = 'C:\Data\otdeploymenttools\OpenText_ZCM_Deployment.zip'
     IsccPath         = '%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe'

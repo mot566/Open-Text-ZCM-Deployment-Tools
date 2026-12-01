@@ -46,7 +46,7 @@ INCLUDED COMPONENTS
 - Supports all ZCM languages
 - Imports data from ZEN Tree Builder & Driver Catalog Manager
 
-4. DT Config Editor 0.9.38
+4. DT Config Editor 0.9.39
 - Centralized management of deployment configuration files
 - Guided setup wizard for customer-specific deployment settings
 - Direct export of ZENworks Add-On Images

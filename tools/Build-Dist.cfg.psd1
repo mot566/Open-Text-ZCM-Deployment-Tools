@@ -9,7 +9,7 @@
 # When Source and Fallback both exist, the newer file wins (FileVersion first,
 # LastWriteTime second) - this catches a stale git dist\ folder.
 @{
-    InstallerVersion = '1.4.9'
+    InstallerVersion = '1.5.0'
     GitHubRoot       = 'C:\Data\GitHub'
     ReferenceZip     = 'C:\Data\otdeploymenttools\OpenText_ZCM_Deployment.zip'
     IsccPath         = '%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe'
@@ -90,5 +90,7 @@
         @{ Label = 'WS Config Editor';         Exe = 'WinPEScriptBuilder\WSConfigEditor.exe' }
         @{ Label = 'ZEN Tree Builder';         Exe = 'ZENTreeBuilder\ZENTreeBuilder.exe' }
         @{ Label = 'Wizard';                   Exe = 'DeploymentWizard\DeploymentWizard.exe' }
+        @{ Label = 'Deployment Monitor';       Exe = 'install\DeploymentMonitor\windows\DeploymentMonitor-Setup.exe' }
+        @{ Label = 'ZCM Imaging Share';        Exe = 'install\ImageConfigShare\ZCMImagingShare-Setup.exe' }
     )
 }

@@ -1,5 +1,12 @@
 ﻿# Changelog
 
+## 1.5.0 – 2026-12-02
+- Deployment Monitor 1.0.9: the NcsDeploymentReporter shows the progress of the ZENworks agent installation
+  (package x of n, percent, stage, restart) read from `ZPA.status`; can be switched off in the DeployEngine settings.
+- Updated Deployment Monitor reference and WinPE Script Builder function reference (PDF).
+- `info.txt`: Deployment Monitor and ZCM Imaging Share listed as add-ons with their versions.
+- Build: Deployment Monitor and ZCM Imaging Share versions are checked against `info.txt`.
+
 ## 1.4.9 – 2026-12-01
 - DT Config Editor 0.9.39: wizard step descriptions are no longer hidden behind the header.
 

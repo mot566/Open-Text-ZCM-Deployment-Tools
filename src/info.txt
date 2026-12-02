@@ -90,6 +90,15 @@ ADD-ONS
 - Run applications in correct order simple / detailed
 - Helps configuring smb share and Deployment Monitor
 
+6. Deployment Monitor 1.0.9
+- Browser dashboard that shows every imaging run from the first WinPE message to the last Windows setup step
+- NcsDeploymentReporter service reports the Windows setup after imaging, incl. HTTPS and offline support
+- Shows the progress of the ZENworks agent installation (package x of n, percent, stage) *New*
+- Windows setup (DeploymentMonitor-Setup.exe) and Linux service script
+
+7. ZCM Imaging Share 1.0.2
+- Setup for the SMB share that holds the image configuration (ZCMImagingShare-Setup.exe)
+
 DEPLOYMENT WORKFLOW
 
 1. WinPE Image Builder

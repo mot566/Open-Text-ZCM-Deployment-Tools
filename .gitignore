@@ -12,3 +12,10 @@ debug/
 
 # Claude local settings
 .claude/settings.local.json
+
+# Certificates / keys
+mf-certs.zip
+*.pfx
+*.p12
+*.pem
+*.key

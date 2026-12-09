@@ -2,6 +2,7 @@
 ; Copyright by Oliver vorm Walde, Opentext 2026
 ; Build:   .\tools\Build-Dist.ps1 (stages the git dist\ folders, then compiles this script)
 ; Changelog:
+;   1.5.1 - 2026-12-09 - Updated DT Config Editor templates (AuthHookNCS-Config.reg, NCSMonitorDeployment-Config.reg).
 ;   1.5.0 - 2026-12-02 - Deployment Monitor 1.0.9 (agent installation progress from ZPA.status).
 ;   1.4.9 - 2026-12-01 - DT Config Editor 0.9.39.
 ;   1.4.8 - 2026-11-28 - Sources now staged from the git dist\ folders by Build-Dist.ps1;
@@ -14,7 +15,7 @@
 
 #define MyAppName "OpenText ZCM Deployment Tools"
 #ifndef MyAppVersion
-  #define MyAppVersion "1.5.0"
+  #define MyAppVersion "1.5.1"
 #endif
 #define MyAppPublisher "OpenText"
 

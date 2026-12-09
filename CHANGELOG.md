@@ -1,5 +1,12 @@
 ﻿# Changelog
 
+## 1.5.1 – 2026-12-09
+- DT Config Editor templates updated:
+  - `AuthHookNCS-Config.reg`: corrected bundle name/folder filters
+    (`DenyBasedOnBundleFolderRegExp`), demo customer name.
+  - `NCSMonitorDeployment-Config.reg`: log file path and bundle tree display settings
+    (`BundleTreeLiquidMode`, `BundleTreeLiquidOpacity`), demo customer name.
+
 ## 1.5.0 – 2026-12-02
 - Deployment Monitor 1.0.9: the NcsDeploymentReporter shows the progress of the ZENworks agent installation
   (package x of n, percent, stage, restart) read from `ZPA.status`; can be switched off in the DeployEngine settings.

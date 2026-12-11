@@ -137,7 +137,7 @@ Source: "install\mdb_export_example.json"; DestDir: "{code:GetZCMContentPath}"; 
 Source: "install\mtl_export_example1.json"; DestDir: "{code:GetZCMContentPath}"; Components: zcmcontent; Flags: ignoreversion; Check: InstallZCMContent
 Source: "install\mtl_export_example2.json"; DestDir: "{code:GetZCMContentPath}"; Components: zcmcontent; Flags: ignoreversion; Check: InstallZCMContent
 Source: "install\ZENworks_Image_Explorer.ico"; DestDir: "{code:GetZCMContentPath}"; Components: zcmcontent; Flags: ignoreversion; Check: InstallZCMContent
-Source: "install\ZmanLauncher-v1.13.zip"; DestDir: "{code:GetZCMContentPath}"; Components: zcmcontent; Flags: ignoreversion; Check: InstallZCMContent
+Source: "install\ZmanLauncher-v*.zip"; DestDir: "{code:GetZCMContentPath}"; Components: zcmcontent; Flags: ignoreversion; Check: InstallZCMContent
 Source: "install\ZCM-BUNDLES\*"; DestDir: "{code:GetZCMContentPath}\ZCM-BUNDLES"; Components: zcmcontent; Flags: recursesubdirs createallsubdirs; Check: InstallZCMContent
 Source: "install\DeploymentMonitor\*"; DestDir: "{code:GetZCMContentPath}\DeploymentMonitor"; Components: zcmcontent; Flags: recursesubdirs createallsubdirs ignoreversion; Check: InstallZCMContent
 Source: "install\ImageConfigShare\*"; DestDir: "{code:GetZCMContentPath}\ImageConfigShare"; Components: zcmcontent; Flags: recursesubdirs createallsubdirs ignoreversion; Check: InstallZCMContent

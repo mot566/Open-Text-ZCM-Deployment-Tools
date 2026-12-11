@@ -68,9 +68,8 @@
         @{ Target = 'DeploymentWizard\DeploymentWizard.exe';                 Source = '{GitHub}\Deployment Wizard\dist\DeploymentWizard.exe' }
         @{ Target = 'DeploymentWizard\DeploymentWizard.cfg';                 Source = '{GitHub}\Deployment Wizard\dist\DeploymentWizard.cfg' }
 
-        # --- ZCM content (src\INSTALL + Deployment Monitor / Imaging Share from WinPE dist)
+        # --- ZCM content (src\INSTALL incl. ZmanLauncher-v*.zip + Deployment Monitor / Imaging Share from WinPE dist)
         @{ Target = 'install';                                               Source = '{Src}\INSTALL'; Directory = $true }
-        @{ Target = 'install\ZmanLauncher-v1.13.zip';                        Source = '{Zip}\install\ZmanLauncher-v1.13.zip' }
         @{ Target = 'install\DeploymentMonitor\Client';                      Source = '{GitHub}\WinPE\dist\DeploymentMonitor\Client'; Directory = $true }
         @{ Target = 'install\DeploymentMonitor\DeploymentMonitor-Reference.pdf'; Source = '{GitHub}\WinPE\dist\DeploymentMonitor\DeploymentMonitor-Reference.pdf' }
         @{ Target = 'install\DeploymentMonitor\linux\deployment_monitor.py';     Source = '{GitHub}\WinPE\dist\DeploymentMonitor\deployment_monitor.py' }
@@ -79,7 +78,8 @@
         @{ Target = 'install\ImageConfigShare\ZCMImagingShare-Setup.exe';    Source = '{GitHub}\WinPE\dist\ZCMImagingShare-Setup.exe' }
     )
 
-    # info.txt check: product name as written in info.txt -> staged exe that carries its version
+    # info.txt check: product name as written in info.txt -> staged file that carries its version
+    # (FileVersion; for files without one, e.g. ZIPs, the version in the name "-v1.2.3"). Wildcards allowed.
     VersionCheck = @(
         @{ Label = 'WinPE Image Builder';      Exe = 'WinPEBuilder\WinPEBuilder.exe' }
         @{ Label = 'Win11 ISO Builder';        Exe = 'Win11ISOBuilder\Win11ISOBuilder.exe' }
@@ -92,5 +92,6 @@
         @{ Label = 'Wizard';                   Exe = 'DeploymentWizard\DeploymentWizard.exe' }
         @{ Label = 'Deployment Monitor';       Exe = 'install\DeploymentMonitor\windows\DeploymentMonitor-Setup.exe' }
         @{ Label = 'ZCM Imaging Share';        Exe = 'install\ImageConfigShare\ZCMImagingShare-Setup.exe' }
+        @{ Label = 'zmanLauncher';             Exe = 'install\ZmanLauncher-v*.zip' }
     )
 }

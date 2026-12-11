@@ -4,9 +4,9 @@
     dist\ folders of the individual git projects.
 
 .DESCRIPTION
-    1. Extracts the reference ZIP (OpenText_ZCM_Deployment.zip) - it supplies
-       files that no git project builds (DTConfigEditor templates,
-       ZmanLauncher) and serves as fallback for stale dist\ folders.
+    1. Extracts the reference ZIP (OpenText_ZCM_Deployment.zip) - it serves as
+       fallback for stale dist\ folders. Files no git project builds
+       (DTConfigEditor templates, ZmanLauncher) are kept in src\.
     2. Stages every file listed in tools\Build-Dist.cfg.psd1 into
        build\staging\ using the folder layout the .iss expects. When a
        Fallback exists, the newer file wins (FileVersion, then LastWriteTime).
@@ -32,8 +32,11 @@
 
 .NOTES
     Copyright by Oliver vorm Walde, Opentext 2026
-    Version:   1.03
+    Version:   1.04
     Changelog:
+        1.04 - 2026-12-11 - Version check accepts wildcards and reads the version from the file
+                            name (-v1.2.3) when the file has no FileVersion (ZmanLauncher ZIP);
+                            warns when a wildcard matches more than one file.
         1.03 - 2026-11-29 - Release ZIP also contains CHANGELOG.md and README.md (as readme.txt).
         1.02 - 2026-11-28 - Setup exe is named OT_ZCM_DeploymentTools.exe (no version);
                             the release ZIP keeps the version (OT_ZCM_DeploymentTools_v<ver>.zip).
@@ -96,6 +99,20 @@ function Select-NewerFile {
     if ($vp -and $vs) { if ($vs -gt $vp) { return $Secondary } else { return $Primary } }
     if ((Get-Item $Secondary).LastWriteTime -gt (Get-Item $Primary).LastWriteTime) { return $Secondary }
     return $Primary
+}
+
+function Get-StagedVersion {
+    # Version of a staged file: FileVersion, else "-v1.2.3" in the file name. Wildcards allowed.
+    param([string]$Path, [string]$Label)
+    $items = @(Get-Item -Path $Path -ErrorAction SilentlyContinue)
+    if ($items.Count -eq 0) { Write-Log "info.txt: $Label - no staged file matches $Path" -Severity WARN; return $null }
+    if ($items.Count -gt 1) { Write-Log "info.txt: $Label - $($items.Count) files match $Path ($(($items | ForEach-Object Name) -join ', '))" -Severity WARN }
+    $item = $items | Sort-Object Name | Select-Object -Last 1
+    $v = Get-FileVersionSafe $item.FullName
+    if ($v) { return $v }
+    if ($item.BaseName -match '-v(\d+(?:\.\d+){1,3})$') { return [version]$Matches[1] }
+    Write-Log "info.txt: $Label - no version found in $($item.Name)" -Severity WARN
+    return $null
 }
 
 function Format-VersionLike {
@@ -168,7 +185,8 @@ try {
     $info = [System.IO.File]::ReadAllText($infoPath, [System.Text.Encoding]::UTF8)
     $changed = $false
     foreach ($vc in $cfg.VersionCheck) {
-        $exeVer = Get-FileVersionSafe (Join-Path $Staging $vc.Exe)
+        $exeVer = Get-StagedVersion -Path (Join-Path $Staging $vc.Exe) -Label $vc.Label
+        if (-not $exeVer) { continue }
         $rx = '(?m)^(\d+\.\s+' + [regex]::Escape($vc.Label) + '\s+)(\d+(?:\.\d+)+)'
         $m = [regex]::Match($info, $rx)
         if (-not $m.Success) { Write-Log "info.txt: entry '$($vc.Label)' not found" -Severity WARN; continue }

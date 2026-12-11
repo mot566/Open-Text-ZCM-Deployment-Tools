@@ -51,18 +51,18 @@
         @{ Target = 'DriverCatalogManager\Functions.pdf';                    Source = '{GitHub}\DriverCatalogManager\dist\Functions.pdf' }
         @{ Target = 'DriverCatalogManager\README.txt';                       Source = '{GitHub}\DriverCatalogManager\dist\README.txt' }
 
-        # --- DT Config Editor (program from git dist, templates from the ZIP)
+        # --- DT Config Editor (program from git dist, templates from src\DTConfigEditor)
         @{ Target = 'DTConfigEditor\DTConfigEditor.exe';                     Source = '{GitHub}\DTConfigEditor\dist\framework-dependent\DTConfigEditor.exe' }
         @{ Target = 'DTConfigEditor\DTConfigEditor_FunctionSummary.pdf';     Source = '{GitHub}\DTConfigEditor\dist\DTConfigEditor_FunctionSummary.pdf' }
         @{ Target = 'DTConfigEditor\readme.txt';                             Source = '{GitHub}\DTConfigEditor\dist\readme.txt' }
-        @{ Target = 'DTConfigEditor\AuthHookNCS-Config.reg';                 Source = '{Zip}\DTConfigEditor\AuthHookNCS-Config.reg' }
-        @{ Target = 'DTConfigEditor\NCSDeploymentControl.reg';               Source = '{Zip}\DTConfigEditor\NCSDeploymentControl.reg' }
-        @{ Target = 'DTConfigEditor\NCSDeploymentHelper.Config.cfg';         Source = '{Zip}\DTConfigEditor\NCSDeploymentHelper.Config.cfg' }
-        @{ Target = 'DTConfigEditor\NCSMonitorDeployment-Config.reg';        Source = '{Zip}\DTConfigEditor\NCSMonitorDeployment-Config.reg' }
-        @{ Target = 'DTConfigEditor\NCSMonitorDeployment-RunKey.reg';        Source = '{Zip}\DTConfigEditor\NCSMonitorDeployment-RunKey.reg' }
-        @{ Target = 'DTConfigEditor\unattend.xml';                           Source = '{Zip}\DTConfigEditor\unattend.xml' }
-        @{ Target = 'DTConfigEditor\W11_SYSPREP_TEMPLATE.zmg';               Source = '{Zip}\DTConfigEditor\W11_SYSPREP_TEMPLATE.zmg' }
-        @{ Target = 'DTConfigEditor\W11-ZCMAGENT-x64_empty.zmg';             Source = '{Zip}\DTConfigEditor\W11-ZCMAGENT-x64_empty.zmg' }
+        @{ Target = 'DTConfigEditor\AuthHookNCS-Config.reg';                 Source = '{Src}\DTConfigEditor\AuthHookNCS-Config.reg' }
+        @{ Target = 'DTConfigEditor\NCSDeploymentControl.reg';               Source = '{Src}\DTConfigEditor\NCSDeploymentControl.reg' }
+        @{ Target = 'DTConfigEditor\NCSDeploymentHelper.Config.cfg';         Source = '{Src}\DTConfigEditor\NCSDeploymentHelper.Config.cfg' }
+        @{ Target = 'DTConfigEditor\NCSMonitorDeployment-Config.reg';        Source = '{Src}\DTConfigEditor\NCSMonitorDeployment-Config.reg' }
+        @{ Target = 'DTConfigEditor\NCSMonitorDeployment-RunKey.reg';        Source = '{Src}\DTConfigEditor\NCSMonitorDeployment-RunKey.reg' }
+        @{ Target = 'DTConfigEditor\unattend.xml';                           Source = '{Src}\DTConfigEditor\unattend.xml' }
+        @{ Target = 'DTConfigEditor\W11_SYSPREP_TEMPLATE.zmg';               Source = '{Src}\DTConfigEditor\W11_SYSPREP_TEMPLATE.zmg' }
+        @{ Target = 'DTConfigEditor\W11-ZCMAGENT-x64_empty.zmg';             Source = '{Src}\DTConfigEditor\W11-ZCMAGENT-x64_empty.zmg' }
 
         # --- Deployment Wizard
         @{ Target = 'DeploymentWizard\DeploymentWizard.exe';                 Source = '{GitHub}\Deployment Wizard\dist\DeploymentWizard.exe' }

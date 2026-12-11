@@ -5,6 +5,7 @@ A Modern Deployment Preparation Platform for OpenText ZENworks
 Thank you for installing the OpenText ZENworks Deployment Tools Suite.
 
 As Microsoft has retired the Microsoft Deployment Toolkit (MDT), organizations using OpenText ZENworks need a modern and efficient way to prepare Windows deployment environments. The Deployment Tools Suite provides a complete deployment preparation framework specifically designed for OpenText ZENworks and NCS deployment environments.
+All ZENworks Version are supported, but for Imaging Integration (DTConfigEditor/DriverCatalogManager) ZENworks Image Explorer from >26.2 is needed. Same behaviour for local ZMAN execution and WinPEISOBuilder/WinPEScriptBuilder.
 
 SYSTEM REQUIREMENT
 

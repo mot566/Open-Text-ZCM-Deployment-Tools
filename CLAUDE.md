@@ -11,6 +11,7 @@ DT Config Editor, Driver Catalog Manager, Deployment Wizard and add-ons) into on
 ## Layout
 - `src\otdeploymenttools_with_.net10.iss` – Inno Setup script (incl. .NET 10 Desktop Runtime check/download)
 - `src\info.txt`, `src\disclaimer.txt`, `src\*.png|jpg|ico` – wizard texts and images
+- `src\DTConfigEditor\` – DT Config Editor templates (.reg, .cfg, unattend.xml, .zmg); maintained here, not in the ZIP
 - `src\INSTALL\` – ZCM imaging examples (installed to C:\Install by default)
 - `tools\Build-Dist.ps1` + `tools\Build-Dist.cfg.psd1` – stages the files and compiles the setup
 - `build\` (staging, ignored), `releases\` (setup output, ignored)
@@ -18,7 +19,7 @@ DT Config Editor, Driver Catalog Manager, Deployment Wizard and add-ons) into on
 ## Build facts
 - Program files come from the `dist\` folders of the sibling git projects under `C:\Data\GitHub`
   (mapping in `Build-Dist.cfg.psd1`). The reference ZIP `C:\Data\otdeploymenttools\OpenText_ZCM_Deployment.zip`
-  supplies files no project builds (DTConfigEditor templates, ZmanLauncher) and is the fallback for stale dist folders
+  supplies files no project builds (ZmanLauncher) and is the fallback for stale dist folders
   (newer FileVersion / LastWriteTime wins, identical SHA256 keeps the dist file).
 - `-UpdateInfo` writes the detected program versions into `src\info.txt`.
 - Installer version: `InstallerVersion` in the cfg (passed to ISCC as `/DMyAppVersion`); keep the default

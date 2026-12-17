@@ -2,6 +2,7 @@
 ; Copyright by Oliver vorm Walde, Opentext 2026
 ; Build:   .\tools\Build-Dist.ps1 (stages the git dist\ folders, then compiles this script)
 ; Changelog:
+;   1.5.2 - 2026-12-17 - DT Config Editor 0.9.44, NCS Log Analyzer 0.5.2 (C:\Install), updated NCSMonitorDeployment templates.
 ;   1.5.1 - 2026-12-09 - Updated DT Config Editor templates (AuthHookNCS-Config.reg, NCSMonitorDeployment-Config.reg).
 ;   1.5.0 - 2026-12-02 - Deployment Monitor 1.0.9 (agent installation progress from ZPA.status).
 ;   1.4.9 - 2026-12-01 - DT Config Editor 0.9.39.
@@ -15,7 +16,7 @@
 
 #define MyAppName "OpenText ZCM Deployment Tools"
 #ifndef MyAppVersion
-  #define MyAppVersion "1.5.1"
+  #define MyAppVersion "1.5.2"
 #endif
 #define MyAppPublisher "OpenText"
 
@@ -137,6 +138,7 @@ Source: "install\mdb_export_example.json"; DestDir: "{code:GetZCMContentPath}"; 
 Source: "install\mtl_export_example1.json"; DestDir: "{code:GetZCMContentPath}"; Components: zcmcontent; Flags: ignoreversion; Check: InstallZCMContent
 Source: "install\mtl_export_example2.json"; DestDir: "{code:GetZCMContentPath}"; Components: zcmcontent; Flags: ignoreversion; Check: InstallZCMContent
 Source: "install\ZENworks_Image_Explorer.ico"; DestDir: "{code:GetZCMContentPath}"; Components: zcmcontent; Flags: ignoreversion; Check: InstallZCMContent
+Source: "install\NCSLogAnalyzer.exe"; DestDir: "{code:GetZCMContentPath}"; Components: zcmcontent; Flags: ignoreversion; Check: InstallZCMContent
 Source: "install\ZmanLauncher-v*.zip"; DestDir: "{code:GetZCMContentPath}"; Components: zcmcontent; Flags: ignoreversion; Check: InstallZCMContent
 Source: "install\ZCM-BUNDLES\*"; DestDir: "{code:GetZCMContentPath}\ZCM-BUNDLES"; Components: zcmcontent; Flags: recursesubdirs createallsubdirs; Check: InstallZCMContent
 Source: "install\DeploymentMonitor\*"; DestDir: "{code:GetZCMContentPath}\DeploymentMonitor"; Components: zcmcontent; Flags: recursesubdirs createallsubdirs ignoreversion; Check: InstallZCMContent

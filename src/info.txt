@@ -47,7 +47,7 @@ INCLUDED COMPONENTS
 - Supports all ZCM languages
 - Imports data from ZEN Tree Builder & Driver Catalog Manager
 
-4. DT Config Editor 0.9.39
+4. DT Config Editor 0.9.44
 - Centralized management of deployment configuration files
 - Guided setup wizard for customer-specific deployment settings
 - Direct export of ZENworks Add-On Images
@@ -99,6 +99,9 @@ ADD-ONS
 
 7. ZCM Imaging Share 1.0.2
 - Setup for the SMB share that holds the image configuration (ZCMImagingShare-Setup.exe)
+
+8. NCS Log Analyzer 0.5.2 *New*
+- Analyzes the NCS Framework deployment log files (installed to C:\Install)
 
 DEPLOYMENT WORKFLOW
 

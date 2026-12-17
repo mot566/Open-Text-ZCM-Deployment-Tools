@@ -1,5 +1,17 @@
 ﻿# Changelog
 
+## 1.5.2 – 2026-12-17
+- DT Config Editor 0.9.44: starts with an empty window (File > New / Open), File > Reload from
+  project folder (F5), "New row" for parameters that do not exist yet, balloon help for the new
+  NCSMonitorDeployment parameters.
+- New add-on **NCS Log Analyzer 0.5.2** (`NCSLogAnalyzer.exe`, installed to `C:\Install`).
+- DT Config Editor templates:
+  - `NCSMonitorDeployment-Config.reg`: ZENworks agent installation progress
+    (`ZCMAgentProgress*`), `SuppressStartMenu`, new splash title.
+  - `NCSMonitorDeployment-RunKey.reg`: starts `NCSMonitorDeployment.exe` with `--RestartFlag=1`.
+- DT Config Editor templates and zmanLauncher are now maintained in `src\` (no longer taken from the reference ZIP).
+- `info.txt`: note on the ZENworks version needed for imaging integration (Image Explorer > 26.2).
+
 ## 1.5.1 – 2026-12-09
 - DT Config Editor templates updated:
   - `AuthHookNCS-Config.reg`: corrected bundle name/folder filters

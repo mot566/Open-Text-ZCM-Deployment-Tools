@@ -5,11 +5,12 @@
 #   {GitHub}  -> GitHubRoot
 #   {Zip}     -> folder the reference ZIP (ReferenceZip) is extracted to
 #   {Src}     -> <ProjectRoot>\src
+#   {<Token>} -> folder a GitExports entry is exported to (see below)
 # Target paths are relative to the staging folder the .iss is compiled from.
 # When Source and Fallback both exist, the newer file wins (FileVersion first,
 # LastWriteTime second) - this catches a stale git dist\ folder.
 @{
-    InstallerVersion = '1.5.4'
+    InstallerVersion = '1.5.5'
     GitHubRoot       = 'C:\Data\GitHub'
     ReferenceZip     = 'C:\Data\otdeploymenttools\OpenText_ZCM_Deployment.zip'
     IsccPath         = '%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe'
@@ -17,6 +18,12 @@
     StagingDir       = 'build\staging'
     ZipExtractDir    = 'build\reference-zip'
     OutputDir        = 'releases'
+
+    # dist\ folders taken from a git ref instead of the working folder, so the checked-out branch does not matter.
+    # Token is used in Source / Fallback; the ref is fetched before the export.
+    GitExports       = @(
+        @{ Token = '{WinPE}'; Repo = 'C:\Data\GitHub\WinPE'; Remote = 'origin'; Ref = 'origin/main'; Path = 'dist'; Target = 'build\git-export\WinPE' }
+    )
 
     # Root assets taken from src\ (iss, wizard images, texts, icon)
     SrcAssets        = @('otdeploymenttools_with_.net10.iss', '153.png', '55.jpg', 'disclaimer.txt', 'info.txt', 'ot.ico')
@@ -36,9 +43,9 @@
         @{ Target = 'Win11ISOBuilder\Win11LanguageExtractor.Gui.txt';        Source = '{GitHub}\Win11LanguageExtractor\dist\readme.txt' }
 
         # --- WinPE Script Builder + WS Config Editor
-        @{ Target = 'WinPEScriptBuilder\WinPEScriptBuilder.exe';             Source = '{GitHub}\WinPE\dist\WinPEScriptBuilder.exe' }
-        @{ Target = 'WinPEScriptBuilder\WinPEScriptBuilder-Functions.pdf';   Source = '{GitHub}\WinPE\dist\WinPEScriptBuilder-Functions.pdf' }
-        @{ Target = 'WinPEScriptBuilder\readme.txt';                         Source = '{GitHub}\WinPE\dist\readme.txt' }
+        @{ Target = 'WinPEScriptBuilder\WinPEScriptBuilder.exe';             Source = '{WinPE}\WinPEScriptBuilder.exe' }
+        @{ Target = 'WinPEScriptBuilder\WinPEScriptBuilder-Functions.pdf';   Source = '{WinPE}\WinPEScriptBuilder-Functions.pdf' }
+        @{ Target = 'WinPEScriptBuilder\readme.txt';                         Source = '{WinPE}\readme.txt' }
         @{ Target = 'WinPEScriptBuilder\WSConfigEditor.exe';                 Source = '{GitHub}\WSConfigEditor\dist\WSConfigEditor.exe' }
         @{ Target = 'WinPEScriptBuilder\WSConfigEditor-readme.txt';          Source = '{GitHub}\WSConfigEditor\dist\readme.txt' }
 
@@ -71,12 +78,12 @@
 
         # --- ZCM content (src\INSTALL incl. ZmanLauncher-v*.zip + Deployment Monitor / Imaging Share from WinPE dist)
         @{ Target = 'install';                                               Source = '{Src}\INSTALL'; Directory = $true }
-        @{ Target = 'install\DeploymentMonitor\Client';                      Source = '{GitHub}\WinPE\dist\DeploymentMonitor\Client'; Directory = $true }
-        @{ Target = 'install\DeploymentMonitor\DeploymentMonitor-Reference.pdf'; Source = '{GitHub}\WinPE\dist\DeploymentMonitor\DeploymentMonitor-Reference.pdf' }
-        @{ Target = 'install\DeploymentMonitor\linux\deployment_monitor.py';     Source = '{GitHub}\WinPE\dist\DeploymentMonitor\deployment_monitor.py' }
-        @{ Target = 'install\DeploymentMonitor\linux\setup-monitor-service.sh';  Source = '{GitHub}\WinPE\dist\DeploymentMonitor\setup-monitor-service.sh' }
-        @{ Target = 'install\DeploymentMonitor\windows\DeploymentMonitor-Setup.exe'; Source = '{GitHub}\WinPE\dist\DeploymentMonitor-Setup.exe' }
-        @{ Target = 'install\ImageConfigShare\ZCMImagingShare-Setup.exe';    Source = '{GitHub}\WinPE\dist\ZCMImagingShare-Setup.exe' }
+        @{ Target = 'install\DeploymentMonitor\Client';                      Source = '{WinPE}\DeploymentMonitor\Client'; Directory = $true }
+        @{ Target = 'install\DeploymentMonitor\DeploymentMonitor-Reference.pdf'; Source = '{WinPE}\DeploymentMonitor\DeploymentMonitor-Reference.pdf' }
+        @{ Target = 'install\DeploymentMonitor\linux\deployment_monitor.py';     Source = '{WinPE}\DeploymentMonitor\deployment_monitor.py' }
+        @{ Target = 'install\DeploymentMonitor\linux\setup-monitor-service.sh';  Source = '{WinPE}\DeploymentMonitor\setup-monitor-service.sh' }
+        @{ Target = 'install\DeploymentMonitor\windows\DeploymentMonitor-Setup.exe'; Source = '{WinPE}\DeploymentMonitor-Setup.exe' }
+        @{ Target = 'install\ImageConfigShare\ZCMImagingShare-Setup.exe';    Source = '{WinPE}\ZCMImagingShare-Setup.exe' }
     )
 
     # info.txt check: product name as written in info.txt -> staged file that carries its version

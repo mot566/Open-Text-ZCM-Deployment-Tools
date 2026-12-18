@@ -21,6 +21,8 @@ DT Config Editor, Driver Catalog Manager, Deployment Wizard and add-ons) into on
   (mapping in `Build-Dist.cfg.psd1`). The reference ZIP `C:\Data\otdeploymenttools\OpenText_ZCM_Deployment.zip`
   is only the fallback for stale dist folders
   (newer FileVersion / LastWriteTime wins, identical SHA256 keeps the dist file).
+- WinPE Script Builder, Deployment Monitor and Imaging Share come from `origin/main` of the WinPE project
+  (`GitExports` in the cfg, exported to `build\git-export`), not from its working folder (often a test branch).
 - `-UpdateInfo` writes the detected program versions into `src\info.txt`.
 - Installer version: `InstallerVersion` in the cfg (passed to ISCC as `/DMyAppVersion`); keep the default
   in the .iss and the changelog in the .iss header in sync.

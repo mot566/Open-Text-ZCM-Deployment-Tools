@@ -7,6 +7,7 @@
     1. Extracts the reference ZIP (OpenText_ZCM_Deployment.zip) - it serves as
        fallback for stale dist\ folders. Files no git project builds
        (DTConfigEditor templates, ZmanLauncher) are kept in src\.
+       GitExports in the cfg are exported from their git ref to build\git-export.
     2. Stages every file listed in tools\Build-Dist.cfg.psd1 into
        build\staging\ using the folder layout the .iss expects. When a
        Fallback exists, the newer file wins (FileVersion, then LastWriteTime).
@@ -32,8 +33,10 @@
 
 .NOTES
     Copyright by Oliver vorm Walde, Opentext 2026
-    Version:   1.04
+    Version:   1.05
     Changelog:
+        1.05 - 2026-12-18 - GitExports: dist\ folders can be taken from a git ref (e.g. origin/main)
+                            instead of the working folder of the project.
         1.04 - 2026-12-11 - Version check accepts wildcards and reads the version from the file
                             name (-v1.2.3) when the file has no FileVersion (ZmanLauncher ZIP);
                             warns when a wildcard matches more than one file.
@@ -55,6 +58,7 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+$ExportDirs = @{}
 
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 if (-not $ConfigPath) { $ConfigPath = Join-Path $PSScriptRoot 'Build-Dist.cfg.psd1' }
@@ -77,7 +81,31 @@ function Write-Log {
 function Resolve-Token {
     param([string]$Path)
     $p = $Path.Replace('{GitHub}', $cfg.GitHubRoot).Replace('{Zip}', $ZipDir).Replace('{Src}', $SrcDir)
+    foreach ($k in $ExportDirs.Keys) { $p = $p.Replace($k, $ExportDirs[$k]) }
     [Environment]::ExpandEnvironmentVariables($p)
+}
+
+function Export-GitFolder {
+    # Exports one folder of a git ref to <ProjectRoot>\<Target> and returns the path of that folder.
+    param([hashtable]$Export)
+    $target = Join-Path $ProjectRoot $Export.Target
+    if (Test-Path $target) { Remove-Item $target -Recurse -Force }
+    New-Item -ItemType Directory -Force -Path $target | Out-Null
+    # git writes progress to stderr; with 'Stop' PowerShell 5.1 would turn that into an exception
+    $ErrorActionPreference = 'Continue'
+    & git -C $Export.Repo fetch --quiet $Export.Remote
+    if ($LASTEXITCODE -ne 0) { Write-Log "git fetch failed in $($Export.Repo) - using the last known $($Export.Ref)" -Severity WARN }
+    $commit = & git -C $Export.Repo log -1 --date=short '--format=%h %ad' $Export.Ref
+    if ($LASTEXITCODE -ne 0) { throw "git ref $($Export.Ref) not found in $($Export.Repo)" }
+    $zip = "$target.zip"
+    & git -C $Export.Repo -c core.autocrlf=false archive --format=zip -o $zip $Export.Ref $Export.Path
+    if ($LASTEXITCODE -ne 0) { throw "git archive failed: $($Export.Repo) $($Export.Ref) $($Export.Path)" }
+    $ErrorActionPreference = 'Stop'
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [System.IO.Compression.ZipFile]::ExtractToDirectory($zip, $target)
+    Remove-Item $zip -Force
+    Write-Log "Git export $($Export.Repo) $($Export.Ref) ($commit) -> $($Export.Target)" -Severity OK
+    return (Join-Path $target $Export.Path)
 }
 
 function Get-FileVersionSafe {
@@ -139,6 +167,11 @@ try {
         Write-Log "Reference ZIP extracted: $($cfg.ReferenceZip)" -Severity OK
     }
     else { Write-Log "Reference ZIP not found: $($cfg.ReferenceZip)" -Severity WARN }
+
+    # --- 1b. dist\ folders from a git ref
+    if ($cfg.ContainsKey('GitExports')) {
+        foreach ($g in $cfg.GitExports) { $ExportDirs[$g.Token] = Export-GitFolder $g }
+    }
 
     # --- 2. Staging
     if (Test-Path $Staging) { Remove-Item $Staging -Recurse -Force }

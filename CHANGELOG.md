@@ -1,5 +1,11 @@
 ﻿# Changelog
 
+## 1.5.5 – 2026-12-18
+- Deployment Monitor 1.0.10: dashboard also in Spanish, French, Portuguese (Portugal) and Italian.
+- Updated Deployment Monitor reference and WinPE Script Builder function reference (PDF).
+- Build: the WinPE files are taken from the released branch (`origin/main`), no longer from whatever
+  branch is checked out in the WinPE folder.
+
 ## 1.5.4 – 2026-12-18
 - DT Config Editor defaults: `NCSDeploymentHelper.Config.cfg` now has `SendMail=0` (was `1`) in
   `[Config.NCS Framework]`: no error mails are sent by default. Set `SendMail=1` and the

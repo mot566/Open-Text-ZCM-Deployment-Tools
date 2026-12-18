@@ -1,5 +1,10 @@
 ﻿# Changelog
 
+## 1.5.4 – 2026-12-18
+- DT Config Editor defaults: `NCSDeploymentHelper.Config.cfg` now has `SendMail=0` (was `1`) in
+  `[Config.NCS Framework]`: no error mails are sent by default. Set `SendMail=1` and the
+  `SendMail.*` server/address values to enable them.
+
 ## 1.5.3 – 2026-12-18
 - DT Config Editor 0.9.45: balloon help for all template parameters, drop-down choices for
   fixed-value parameters in the Edit and New row dialogs.

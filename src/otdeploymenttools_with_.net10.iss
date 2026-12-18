@@ -2,6 +2,7 @@
 ; Copyright by Oliver vorm Walde, Opentext 2026
 ; Build:   .\tools\Build-Dist.ps1 (stages the git dist\ folders, then compiles this script)
 ; Changelog:
+;   1.5.4 - 2026-12-18 - NCSDeploymentHelper.Config.cfg: SendMail=0 (error mails off by default).
 ;   1.5.3 - 2026-12-18 - DT Config Editor 0.9.45, W11_SYSPREP_TEMPLATE_nG.zmg (next generation template), updated DT Config Editor defaults.
 ;   1.5.2 - 2026-12-17 - DT Config Editor 0.9.44, NCS Log Analyzer 0.5.2 (C:\Install), updated NCSMonitorDeployment templates.
 ;   1.5.1 - 2026-12-09 - Updated DT Config Editor templates (AuthHookNCS-Config.reg, NCSMonitorDeployment-Config.reg).
@@ -17,7 +18,7 @@
 
 #define MyAppName "OpenText ZCM Deployment Tools"
 #ifndef MyAppVersion
-  #define MyAppVersion "1.5.3"
+  #define MyAppVersion "1.5.4"
 #endif
 #define MyAppPublisher "OpenText"
 

@@ -1,5 +1,15 @@
 ﻿# Changelog
 
+## 1.5.3 – 2026-12-18
+- DT Config Editor 0.9.45: balloon help for all template parameters, drop-down choices for
+  fixed-value parameters in the Edit and New row dialogs.
+- New DT Config Editor template `W11_SYSPREP_TEMPLATE_nG.zmg` (next generation), installed next to
+  `W11_SYSPREP_TEMPLATE.zmg`.
+- DT Config Editor defaults:
+  - `NCSDeploymentHelper.Config.cfg`: `DebugLevel="DEBUG"` (was `DBGALL`), mail subject/body name
+    the tool "ot ZCMDeploymentHelper".
+  - `NCSMonitorDeployment-Config.reg`: `BundleTreeLiquidMode=0`, `BundleTreeLiquidOpacity=95`.
+
 ## 1.5.2 – 2026-12-17
 - DT Config Editor 0.9.44: starts with an empty window (File > New / Open), File > Reload from
   project folder (F5), "New row" for parameters that do not exist yet, balloon help for the new

@@ -9,7 +9,7 @@
 # When Source and Fallback both exist, the newer file wins (FileVersion first,
 # LastWriteTime second) - this catches a stale git dist\ folder.
 @{
-    InstallerVersion = '1.5.2'
+    InstallerVersion = '1.5.3'
     GitHubRoot       = 'C:\Data\GitHub'
     ReferenceZip     = 'C:\Data\otdeploymenttools\OpenText_ZCM_Deployment.zip'
     IsccPath         = '%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe'
@@ -62,6 +62,7 @@
         @{ Target = 'DTConfigEditor\NCSMonitorDeployment-RunKey.reg';        Source = '{Src}\DTConfigEditor\NCSMonitorDeployment-RunKey.reg' }
         @{ Target = 'DTConfigEditor\unattend.xml';                           Source = '{Src}\DTConfigEditor\unattend.xml' }
         @{ Target = 'DTConfigEditor\W11_SYSPREP_TEMPLATE.zmg';               Source = '{Src}\DTConfigEditor\W11_SYSPREP_TEMPLATE.zmg' }
+        @{ Target = 'DTConfigEditor\W11_SYSPREP_TEMPLATE_nG.zmg';            Source = '{Src}\DTConfigEditor\W11_SYSPREP_TEMPLATE_nG.zmg' }
         @{ Target = 'DTConfigEditor\W11-ZCMAGENT-x64_empty.zmg';             Source = '{Src}\DTConfigEditor\W11-ZCMAGENT-x64_empty.zmg' }
 
         # --- Deployment Wizard

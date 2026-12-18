@@ -2,6 +2,7 @@
 ; Copyright by Oliver vorm Walde, Opentext 2026
 ; Build:   .\tools\Build-Dist.ps1 (stages the git dist\ folders, then compiles this script)
 ; Changelog:
+;   1.5.3 - 2026-12-18 - DT Config Editor 0.9.45, W11_SYSPREP_TEMPLATE_nG.zmg (next generation template), updated DT Config Editor defaults.
 ;   1.5.2 - 2026-12-17 - DT Config Editor 0.9.44, NCS Log Analyzer 0.5.2 (C:\Install), updated NCSMonitorDeployment templates.
 ;   1.5.1 - 2026-12-09 - Updated DT Config Editor templates (AuthHookNCS-Config.reg, NCSMonitorDeployment-Config.reg).
 ;   1.5.0 - 2026-12-02 - Deployment Monitor 1.0.9 (agent installation progress from ZPA.status).
@@ -16,7 +17,7 @@
 
 #define MyAppName "OpenText ZCM Deployment Tools"
 #ifndef MyAppVersion
-  #define MyAppVersion "1.5.2"
+  #define MyAppVersion "1.5.3"
 #endif
 #define MyAppPublisher "OpenText"
 
@@ -121,6 +122,7 @@ Source: "DTConfigEditor\NCSMonitorDeployment-Config.reg"; DestDir: "{code:GetDTC
 Source: "DTConfigEditor\NCSMonitorDeployment-RunKey.reg"; DestDir: "{code:GetDTConfigFilesPath}"; Components: dtconfigeditor; Flags: ignoreversion; Check: InstallDTConfigFiles
 Source: "DTConfigEditor\unattend.xml"; DestDir: "{code:GetDTConfigFilesPath}"; Components: dtconfigeditor; Flags: ignoreversion; Check: InstallDTConfigFiles
 Source: "DTConfigEditor\W11_SYSPREP_TEMPLATE.zmg"; DestDir: "{code:GetDTConfigFilesPath}"; Components: dtconfigeditor; Flags: ignoreversion; Check: InstallDTConfigFiles
+Source: "DTConfigEditor\W11_SYSPREP_TEMPLATE_nG.zmg"; DestDir: "{code:GetDTConfigFilesPath}"; Components: dtconfigeditor; Flags: ignoreversion; Check: InstallDTConfigFiles
 Source: "DTConfigEditor\W11-ZCMAGENT-x64_empty.zmg"; DestDir: "{code:GetDTConfigFilesPath}"; Components: dtconfigeditor; Flags: ignoreversion; Check: InstallDTConfigFiles
 ; Deployment Wizard
 Source: "DeploymentWizard\DeploymentWizard.exe"; DestDir: "{app}\DeploymentWizard"; Components: deploymentwizard; Flags: ignoreversion
